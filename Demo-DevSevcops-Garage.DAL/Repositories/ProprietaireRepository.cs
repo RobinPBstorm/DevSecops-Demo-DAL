@@ -53,7 +53,7 @@ namespace Demo_DevSevcops_Garage.DAL.Repositories
             }
         }
 
-        public Proprietaire GetById(int id)
+        public Proprietaire? GetById(int id)
         {
             throw new NotImplementedException();
         }

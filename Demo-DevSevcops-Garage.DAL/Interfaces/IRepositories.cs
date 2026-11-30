@@ -12,7 +12,7 @@ namespace Demo_DevSevcops_Garage.DAL.Interfaces
 
         // Read
         IEnumerable<T> GetAll();
-        T GetById(K id);
+        T? GetById(K id);
 
         // Update
         bool Update(K  id, T toUpdate);

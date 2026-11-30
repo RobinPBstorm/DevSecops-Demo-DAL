@@ -11,28 +11,57 @@ namespace Demo_DevSevcops_Garage.Dapper.DAL.Repositories
 
         public int Create(Proprietaire toInsert)
         {
-            throw new NotImplementedException();
+            using (SqlConnection sqlConnection = new SqlConnection(_connectionString))
+            {
+                string sql = "INSERT INTO [Proprietaire] " +
+                            "([Prenom], [Nom], [Email]) " +
+                            "OUTPUT inserted.[Id] " +
+                            "VALUES (@Prenom, @Nom, @Email);";
+
+                return sqlConnection.QuerySingleOrDefault<int>(
+                    sql,
+                    new { toInsert.Prenom, toInsert.Nom, toInsert.Email }
+                );
+            }
         }
 
-        public bool Delete(int id)
-        {
-            throw new NotImplementedException();
-        }
 
         public IEnumerable<Proprietaire> GetAll()
         {
             using (SqlConnection sqlConnection = new SqlConnection(_connectionString))
             {
                 string sql = "SELECT * " +
-                            "FROM [Proprietaire];";
+                            "FROM [V_Proprietaire];";
 
                 return sqlConnection.Query<Proprietaire>(sql);
             }
         }
 
-        public Proprietaire GetById(int id)
+        public Proprietaire? GetById(int id)
         {
-            throw new NotImplementedException();
+            using (SqlConnection sqlConnection = new SqlConnection(_connectionString))
+            {
+                string sql = "SELECT * " +
+                            "FROM [V_Proprietaire] " +
+                            "WHERE [Id] = @Id;";
+
+                return sqlConnection.QuerySingleOrDefault<Proprietaire>(
+                    sql,
+                    new { Id = id }
+                );
+            }
+        }
+
+        public bool Delete(int id)
+        {
+            using (SqlConnection sqlConnection = new SqlConnection(_connectionString))
+            {
+                string sql = "DELETE FROM [Proprietaire] " +
+                            "WHERE [Id] = @Id;";
+
+                int nbRow = sqlConnection.Execute(sql, new { Id = id });
+                return nbRow == 1;
+            }
         }
 
         public bool Update(int id, Proprietaire toUpdate)
