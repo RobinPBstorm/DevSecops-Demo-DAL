@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Demo-DevSevcops-Garage.DAL/Demo-DevSevcops-Garage.DAL.csproj" />
+  <Project Path="Demo-DevSevcops-Garage.Dapper.DAL/Demo-DevSevcops-Garage.Dapper.DAL.csproj" />
+  <Project Path="Demo-DevSevcops-Garage/Demo-DevSevcops-Garage.csproj" />
+</Solution>
