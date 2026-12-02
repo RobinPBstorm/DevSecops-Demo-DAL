@@ -9,7 +9,10 @@ namespace Demo_DevSevcops_Garage.EF.DAL.Configs
         public void Configure(EntityTypeBuilder<Proprietaire> builder)
         {
             // Table
-            builder.ToTable("Proprietaire");
+            builder.ToTable(
+                "Proprietaire", 
+                tb => tb.UseSqlOutputClause(false) // à rajouter en cas de trigger sinon la supression peut renvoyer une erreur
+            );
 
             // Primary Key
             builder.HasKey(p => p.Id)
