@@ -51,6 +51,38 @@ namespace Demo_DevSevcops_Garage.Dapper.DAL.Repositories
                 );
             }
         }
+        public Proprietaire? GetByIdWithVoiture(int id)
+        {
+            using (SqlConnection sqlConnection = new SqlConnection(_connectionString))
+            {
+                string sql = "SELECT * " +
+                    "FROM[V_Proprietaire] p " +
+                    "LEFT JOIN[Voiture] v " +
+                        "ON p.[Id] = v.[ProprietaireId] " +
+                    "WHERE p.[Id] = @Id;";
+
+                var result = sqlConnection.Query<Proprietaire, Voiture, Proprietaire>(
+                    sql,
+                    (proprietaire, voiture) =>
+                    {
+                        proprietaire.Voitures = [voiture];
+                        return proprietaire;
+                    },
+                    new { Id = id }
+                );
+
+                return result.GroupBy(proprio => proprio.Id)
+                            .Select( grp =>
+                            {
+                                Proprietaire proprio = grp.First();
+                                proprio.Voitures = grp.SelectMany(item => item.Voitures)
+                                    .Where(voiture => voiture is not null)
+                                    .ToList();
+                                return proprio;
+                            }
+                        ).SingleOrDefault();
+            }
+        }
 
         public bool Delete(int id)
         {

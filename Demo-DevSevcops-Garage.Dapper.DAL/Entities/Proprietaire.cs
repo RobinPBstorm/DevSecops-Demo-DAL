@@ -11,5 +11,7 @@ namespace Demo_DevSevcops_Garage.Dapper.DAL.Entities
         public string Nom { get; set; }
         public string Email { get; set; }
         public bool Actif { get; set; }
+
+        public List<Voiture> Voitures { get; set; } = new List<Voiture>();
     }
 }
