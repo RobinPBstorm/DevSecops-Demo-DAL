@@ -144,3 +144,27 @@ public IEnumerable<Proprietaire> GetAll()
         .Where(p => p.Actif);
 }
 ```
+
+# Bonus:
+
+## Voir les querys crées par EF
+
+Sur les IQueryable de linq:
+```C#
+var query = _context.Proprietaires
+        .Where(p => p.Actif);
+
+Console.WriteLine(query.ToQueryString());
+```
+
+De manière plus générale; on peut configurer nos dbContext pour voir les query dans la console
+```C#
+protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+{
+    optionsBuilder.UseSqlServer(_connectionString)
+        .LogTo(
+            Console.WriteLine, // les sortie d'EF vont dans la console
+            LogLevel.Information // filtre les sortie sur le niveau information
+        );
+}
+```
