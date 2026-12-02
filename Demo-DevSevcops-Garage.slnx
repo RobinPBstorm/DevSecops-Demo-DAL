@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="Demo-DevSevcops-Garage.DAL/Demo-DevSevcops-Garage.DAL.csproj" />
   <Project Path="Demo-DevSevcops-Garage.Dapper.DAL/Demo-DevSevcops-Garage.Dapper.DAL.csproj" />
+  <Project Path="Demo-DevSevcops-Garage.EF.DAL/Demo-DevSevcops-Garage.EF.DAL.csproj" Id="aece07d9-7bf1-42a5-8a66-837600743577" />
   <Project Path="Demo-DevSevcops-Garage/Demo-DevSevcops-Garage.csproj" />
 </Solution>

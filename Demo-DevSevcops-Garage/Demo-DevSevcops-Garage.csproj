@@ -11,6 +11,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Demo-DevSevcops-Garage.DAL\Demo-DevSevcops-Garage.DAL.csproj" />
     <ProjectReference Include="..\Demo-DevSevcops-Garage.Dapper.DAL\Demo-DevSevcops-Garage.Dapper.DAL.csproj" />
+    <ProjectReference Include="..\Demo-DevSevcops-Garage.EF.DAL\Demo-DevSevcops-Garage.EF.DAL.csproj" />
   </ItemGroup>
 
 </Project>
